@@ -1,6 +1,6 @@
 # Gold Layer Data Model (Star Schema)
 
-Model danych hurtowni (warstwa **Gold**) zaprojektowany w architekturze **Schematu Gwiazdy (Star Schema)** dla wielokanałowej sieci sprzedaży detalicznej sprzętu sportowego. Model wspiera analizę przychodów, marży brutto, skuteczności promocji oraz dostępności zapasów.
+Data warehouse model (**Gold** layer) designed using a **Star Schema** architecture for an omnichannel sports retail chain. The model supports revenue, gross margin, promotion effectiveness, and inventory availability analytics.
 
 ## Entity-Relationship Diagram (ERD)
 
@@ -98,19 +98,19 @@ erDiagram
 
 ## Grain Matrix & Loading Strategy
 
-| Tabela                 | Typ | Ziarno (1 wiersz = ...) | Strategia ładowania / SCD |
+| Table                  | Type | Grain (1 row = ...) | Loading Strategy / SCD |
 |:-----------------------| :--- | :--- | :--- |
-| `fact_sales`           | Fact (Transaction) | Pojedyncza pozycja na paragonie / zamówieniu | Incremental Append |
-| `fact_inventory_daily` | Fact (Snapshot) | Stan magazynowy 1 produktu w 1 sklepie na koniec 1 dnia | Daily Snapshot Append |
-| `dim_products`         | Dimension | Wersja produktu w danym przedziale czasu | **SCD Type 2** (śledzenie zmian cen i kosztów) |
-| `dim_stores`           | Dimension | Pojedynczy sklep stacjonarny lub magazyn e-commerce | **SCD Type 1** (nadpisywanie atrybutów) |
-| `dim_dates`            | Dimension | Pojedynczy dzień kalendarzowy | Static / Pre-populated |
-| `dim_promotions`       | Dimension | Kampania promocyjna lub typ kuponu rabatowego | **SCD Type 1** |
-| `dim_channels`         | Dimension | Kombinacja kanału sprzedaży i metody płatności | Static / Lookup |
+| `fact_sales`           | Fact (Transaction) | Single line item on a receipt / order | Incremental Append |
+| `fact_inventory_daily` | Fact (Snapshot) | Stock level of 1 product in 1 store at end of day | Daily Snapshot Append |
+| `dim_products`         | Dimension | Product version within a given validity period | **SCD Type 2** (tracks price and cost changes) |
+| `dim_stores`           | Dimension | Single brick-and-mortar store or e-commerce warehouse | **SCD Type 1** (overwrites attributes) |
+| `dim_dates`            | Dimension | Single calendar day | Static / Pre-populated |
+| `dim_promotions`       | Dimension | Promotional campaign or discount coupon type | **SCD Type 1** |
+| `dim_channels`         | Dimension | Combination of sales channel and payment method | Static / Lookup |
 
 ## Architecture Decision Records (ADR)
 
-* **Why Star Schema over Snowflake?** Wyeliminowanie pośredniej tabeli `dim_transactions` (przeniesienie `transaction_id` jako *Degenerate Dimension* do `fact_sales`) redukuje liczbę `JOIN`-ów przy agregacjach analitycznych i w Power BI.
-* **Basket Discount Allocation (Prorating):** Kupony rabatowe na cały koszyk (kwotowe lub procentowe) są alokowane proporcjonalnie na pozycje paragonu w warstwie Silver/Gold, co zapobiega błędom wielokrotnego zliczania (*fan-out*) przy analizie marży po kategoriach.
-* **Point-in-Time Financial Measures:** Przechowywanie `unit_list_price` i `unit_cost` bezpośrednio w `fact_sales` gwarantuje poprawność historycznej marży niezależnie od późniejszych zmian cen w `dim_products`.
-* **Separate Inventory Fact:** Rozdzielenie transakcji od migawek magazynowych wynika z różnego ziarna obu procesów i pozwala wykrywać utracone okazje sprzedażowe (*stock-outs*).
+- **Why Star Schema over Snowflake?** Eliminating an intermediate `dim_transactions` table (storing `transaction_id` as a *Degenerate Dimension* directly in `fact_sales`) reduces the number of `JOIN` operations during analytical aggregations and in Power BI.
+- **Basket Discount Allocation (Prorating):** Basket-level discount coupons (fixed amount or percentage) are prorated across receipt line items in the Silver/Gold layers, preventing double-counting (*fan-out*) issues when analyzing margin by category.
+- **Point-in-Time Financial Measures:** Persisting `unit_list_price` and `unit_cost` directly in `fact_sales` guarantees accurate historical margin calculations regardless of subsequent price changes in `dim_products`.
+- **Separate Inventory Fact:** Decoupling sales transactions from inventory snapshots reflects the different grain of both business processes and enables tracking lost sales opportunities (*stock-outs*).
