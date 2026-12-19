@@ -40,6 +40,7 @@ sport-retail-lakehouse/
 │   └── lakehouse/bronze/      # 6 Delta Lake tables with _delta_log
 └── requirements.txt
 ```
+Full column-level schema and injected anomaly catalog: [docs/data_dictionary.md](docs/data_dictionary.md)
 
 ## Tech Stack
 
