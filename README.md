@@ -84,6 +84,6 @@ Reads all 6 raw CSV files with explicit `StructType` schemas (`mode="PERMISSIVE"
 
 - [x] Synthetic ERP, POS, and WMS data generator with anomaly injection
 - [x] Bronze layer ingestion (`PySpark` + `Delta Lake`)
-- [ ] Silver layer transformation, deduplication, and quarantine table (`sales_items`)
-- [ ] Gold layer Star Schema & data quality tests (`dbt` + `DuckDB`)
+- [x] Silver layer transformation, deduplication, and quarantine table (`sales_items`)
+- [x] Gold layer Star Schema & data quality tests (`dbt` + `DuckDB`)
 - [ ] Analytics dashboard (`Power BI`)
