@@ -222,4 +222,17 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-.data/
+# Dane i artefakty Lakehouse (nie wrzucamy na GitHuba!)
+data/
+*.csv
+*.parquet
+
+# Spark / Delta / Hadoop śmieci lokalne
+metastore_db/
+derby.log
+spark-warehouse/
+
+# Środowisko i IDE
+*.pyc
+.idea/
+.vscode/
