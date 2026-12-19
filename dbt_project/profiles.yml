@@ -1,0 +1,9 @@
+sport_retail_duckdb:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: '../data/lakehouse/gold/sport_retail.duckdb'
+      extensions:
+        - delta
+      threads: 4

@@ -1,0 +1,18 @@
+name: 'sport_retail_gold'
+version: '1.0.0'
+config-version: 2
+
+profile: 'sport_retail_duckdb'
+
+model-paths: ["models"]
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  sport_retail_gold:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
