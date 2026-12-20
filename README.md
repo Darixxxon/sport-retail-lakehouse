@@ -55,7 +55,7 @@ sport-retail-lakehouse/
 ```
 
 - **Source Schema & Anomalies:** [docs/data_dictionary.md](docs/data_dictionary.md)
-- **Gold Star Schema & ADRs:** [docs/gold_data_model.md](docs/gold_data_model.md)
+- **Gold Star Schema & ADRs:** [docs/gold_data_model.md](docs/data_model.md)
 
 ## Tech Stack
 
