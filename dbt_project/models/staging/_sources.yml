@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: silver
+    description: "Cleaned Delta Lake tables produced by PySpark Silver transformation"
+    meta:
+      external_location: "delta_scan('../data/lakehouse/silver/{name}')"
+    tables:
+      - name: stores
+        description: "Cleaned store directory"
+      - name: products
+        description: "Cleaned SCD Type 2 product catalog"
+      - name: promotions
+        description: "Cleaned promotional campaigns"
+      - name: sales_headers
+        description: "Cleaned POS and Online transaction headers"
+      - name: sales_items
+        description: "Validated receipt line items (quarantined rows excluded)"
+      - name: inventory
+        description: "Daily WMS inventory snapshots"
